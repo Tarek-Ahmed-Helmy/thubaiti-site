@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="تعرف على مؤسسة الثبيتي – خبرة أكثر من 12 عاماً في تصميم وتنفيذ واجهات GRC المعمارية الفاخرة">
+<title>من نحن | مؤسسة الثبيتي</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== PAGE HERO ===== */
+.page-hero {
+  height: 420px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('images/img-09.jpg');
+  background-size: cover; background-position: center;
+  transform: scale(1.04);
+  transition: transform 8s ease;
+}
+.page-hero-bg.loaded { transform: scale(1); }
+.page-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(58,46,30,0.68) 0%, rgba(58,46,30,0.45) 100%);
+}
+.page-hero-content {
+  position: relative; z-index: 2; text-align: center;
+}
+.page-hero-content h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; color: #fff;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.page-hero-content h1 span { color: var(--gold-pale); }
+.breadcrumb {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; font-size: 0.82rem;
+  color: rgba(255,253,248,0.65);
+}
+.breadcrumb a { color: var(--gold-pale); transition: color 0.2s; }
+.breadcrumb a:hover { color: #fff; }
+.breadcrumb span { opacity: 0.5; }
+
+/* ===== MISSION / VISION ===== */
+#mission { background: var(--warm-white); }
+.mv-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 30px; margin-top: 50px;
+}
+.mv-card {
+  background: var(--cream2);
+  border: 1px solid var(--stone);
+  border-top: 4px solid var(--gold);
+  padding: 40px 35px;
+  text-align: center;
+}
+.mv-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+.mv-card h3 {
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--dark-brown); margin-bottom: 14px;
+}
+.mv-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.95; }
+
+/* ===== STORY ===== */
+#story { background: var(--cream); }
+.story-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 70px; align-items: center;
+}
+.story-img-wrap {
+  position: relative; height: 500px;
+}
+.story-img-main {
+  position: absolute; right: 0; top: 0;
+  width: 78%; height: 80%;
+  object-fit: cover;
+  box-shadow: 0 20px 60px var(--shadow);
+}
+.story-img-sec {
+  position: absolute; left: 0; bottom: 0;
+  width: 52%; height: 55%;
+  object-fit: cover;
+  border: 5px solid var(--cream);
+  box-shadow: 0 12px 35px var(--shadow);
+}
+.story-corner {
+  position: absolute; bottom: -12px; right: -12px;
+  width: 65px; height: 65px;
+  border-bottom: 3px solid var(--gold);
+  border-left: 3px solid var(--gold);
+}
+.story-text .section-header { text-align: right; margin-bottom: 24px; }
+.story-text .section-line { margin: 0 0 12px; }
+.story-para { font-size: 0.93rem; color: var(--text-mid); line-height: 2; margin-bottom: 18px; }
+
+/* ===== VALUES ===== */
+#values { background: var(--warm-white); }
+.vals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+.val-card {
+  background: var(--cream2);
+  border: 1px solid var(--stone);
+  padding: 34px 26px;
+  text-align: center;
+  transition: all 0.35s;
+  position: relative; overflow: hidden;
+}
+.val-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 0;
+  background: linear-gradient(to top, var(--gold-bg), transparent);
+  transition: height 0.4s;
+}
+.val-card:hover { transform: translateY(-4px); box-shadow: 0 18px 45px var(--shadow); }
+.val-card:hover::before { height: 100%; }
+.val-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; position: relative; z-index: 1; }
+.val-card h3 {
+  font-family: 'Amiri', serif; font-size: 1.05rem;
+  font-weight: 700; color: var(--dark-brown);
+  margin-bottom: 8px; position: relative; z-index: 1;
+}
+.val-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.8; position: relative; z-index: 1; }
+
+/* ===== TIMELINE ===== */
+#timeline { background: var(--cream2); }
+.tl-wrap { max-width: 780px; margin: 0 auto; position: relative; }
+.tl-wrap::before {
+  content: '';
+  position: absolute; right: 24px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), var(--stone));
+}
+.tl-item {
+  display: flex; gap: 30px;
+  margin-bottom: 40px; position: relative;
+  padding-right: 60px;
+}
+.tl-dot {
+  position: absolute; right: 15px; top: 8px;
+  width: 20px; height: 20px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 3px solid var(--cream2);
+  flex-shrink: 0;
+}
+.tl-year {
+  font-family: 'Amiri', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--gold);
+  min-width: 65px; padding-top: 2px;
+}
+.tl-body h4 {
+  font-family: 'Amiri', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--dark-brown); margin-bottom: 6px;
+}
+.tl-body p { font-size: 0.86rem; color: var(--text-light); line-height: 1.8; }
+
+/* ===== TEAM ===== */
+#team { background: var(--warm-white); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+}
+.team-card {
+  text-align: center;
+  background: var(--cream2);
+  border: 1px solid var(--stone);
+  padding: 35px 20px 28px;
+  transition: all 0.35s;
+}
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px var(--shadow); }
+.team-avatar {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Amiri', serif;
+  font-size: 1.8rem; color: #fff; font-weight: 700;
+}
+.team-card h3 { font-family: 'Amiri', serif; font-size: 1rem; color: var(--dark-brown); margin-bottom: 5px; }
+.team-card span { font-size: 0.78rem; color: var(--gold); }
+
+/* ===== PARTNERS ===== */
+#partners { background: var(--cream); padding: 60px 5%; text-align: center; }
+#partners h2 {
+  font-family: 'Amiri', serif; font-size: 1.5rem;
+  color: var(--dark-brown); margin-bottom: 35px;
+}
+.partners-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap;
+}
+.partner-badge {
+  background: var(--warm-white);
+  border: 1px solid var(--stone);
+  padding: 16px 28px;
+  border-radius: 3px;
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--text-mid);
+  transition: all 0.3s;
+}
+.partner-badge:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+@media(max-width: 900px) {
+  .mv-grid { grid-template-columns: 1fr; }
+  .story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .story-img-wrap { height: 320px; }
+}
+@media(max-width: 560px) {
+  .page-hero { height: 320px; }
+  .tl-wrap::before { right: 18px; }
+  .tl-item { padding-right: 48px; }
+  .tl-dot { right: 9px; }
+}
+</style>
+</head>
+<body class="page-fade">
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-emblem">
+    <svg viewBox="0 0 60 60" fill="none">
+      <polygon points="30,6 54,50 6,50" stroke="#B8912A" stroke-width="2" fill="none"/>
+      <polygon points="30,18 44,44 16,44" fill="rgba(184,145,42,0.25)" stroke="#D4AB50" stroke-width="1"/>
+    </svg>
+    <div class="loader-ring"></div>
+  </div>
+  <div class="loader-name">مؤسسة الثبيتي</div>
+  <div class="loader-bar-wrap"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<a href="https://wa.me/966563185010" target="_blank" class="whatsapp-float">
+  <span class="wa-label">تواصل عبر واتساب</span>
+  <div class="wa-bubble">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</a>
+
+<header id="header">
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,3 21,19 3,19" stroke="#fff" stroke-width="1.8" fill="none"/><polygon points="12,8 17,17 7,17" fill="rgba(255,255,255,0.4)"/></svg></div>
+    <div><span class="logo-name">مؤسسة الثبيتي</span><span class="logo-sub">AL THUBAITI FOUNDATION · GRC FACADES</span></div>
+  </a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html" class="active">من نحن</a>
+    <a href="services.html">خدماتنا</a>
+    <a href="portfolio.html">أعمالنا</a>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="contact.html" class="nav-cta">استشارة مجانية</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+  <a href="about.html" onclick="closeMenu()">من نحن</a>
+  <a href="services.html" onclick="closeMenu()">خدماتنا</a>
+  <a href="portfolio.html" onclick="closeMenu()">أعمالنا</a>
+  <a href="contact.html" onclick="closeMenu()">تواصل معنا</a>
+  <a href="contact.html" class="nav-cta" onclick="closeMenu()">استشارة مجانية</a>
+</div>
+
+<main>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg" id="phBg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <h1>من <span>نحن</span></h1>
+    <div class="breadcrumb">
+      <a href="index.html">الرئيسية</a>
+      <span>/</span>
+      <span>من نحن</span>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION / VISION -->
+<section id="mission">
+  <div class="section-header reveal">
+    <span class="section-tag">رؤيتنا ورسالتنا</span>
+    <h2 class="section-title">نبني <span>المستقبل</span> بأسس راسخة</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card reveal">
+      <span class="mv-icon">🎯</span>
+      <h3>رسالتنا</h3>
+      <p>تقديم حلول واجهات GRC معمارية متكاملة ذات جودة عالمية، تجمع بين الجمال الأصيل والتقنية المتقدمة، لتحويل رؤية العميل إلى واقع معماري استثنائي يدوم ويبهر.</p>
+    </div>
+    <div class="mv-card reveal">
+      <span class="mv-icon">🌟</span>
+      <h3>رؤيتنا</h3>
+      <p>أن نكون الشركة الأولى والأكثر ثقة في مجال واجهات GRC المعمارية في المملكة العربية السعودية والخليج، من خلال الابتكار المستمر والجودة التي لا تُجارى.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-grid">
+    <div class="story-img-wrap reveal-right">
+      <img class="story-img-main" src="images/img-14.jpg" alt="مشروع قصر فاخر">
+      <img class="story-img-sec"  src="images/img-06.jpg" alt="تفاصيل أعمدة GRC">
+      <div class="story-corner"></div>
+    </div>
+    <div class="story-text reveal-left">
+      <div class="section-header">
+        <span class="section-tag">قصتنا</span>
+        <h2 class="section-title">من البداية إلى <span>الريادة</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="story-para">
+        بدأت مؤسسة الثبيتي رحلتها منذ أكثر من 12 عاماً بفريق صغير من المهندسين المتحمسين، الذين آمنوا بأن الواجهات المعمارية هي روح كل مبنى وأول ما يراه العالم.
+      </p>
+      <p class="story-para">
+        على مر السنين، نمت المؤسسة لتصبح من أبرز الشركات المتخصصة في واجهات GRC في المملكة العربية السعودية، بفريق يضم أكثر من 25 مهندساً وفنياً متخصصاً، وسجل يزخر بأكثر من 500 مشروع ناجح.
+      </p>
+      <p class="story-para">
+        اليوم، نفخر بثقة مئات العملاء الذين اختاروا مؤسسة الثبيتي شريكاً لتحويل أحلامهم المعمارية إلى واقع من خلال أعمال GRC تتميز بالدقة والجمال والمتانة.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="section-header reveal">
+    <span class="section-tag">قيمنا</span>
+    <h2 class="section-title">المبادئ التي <span>تحكم عملنا</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="vals-grid">
+    <div class="val-card reveal">
+      <span class="val-icon">🏅</span>
+      <h3>الجودة أولاً</h3>
+      <p>لا نساوم على الجودة في أي مرحلة من مراحل العمل، من اختيار المواد حتى التسليم النهائي</p>
+    </div>
+    <div class="val-card reveal">
+      <span class="val-icon">🤝</span>
+      <h3>الأمانة والشفافية</h3>
+      <p>نبني علاقات طويلة الأمد مع عملائنا مبنية على الصدق والشفافية الكاملة في كل التعاملات</p>
+    </div>
+    <div class="val-card reveal">
+      <span class="val-icon">💡</span>
+      <h3>الابتكار المستمر</h3>
+      <p>نواكب أحدث تقنيات وأساليب الواجهات المعمارية لنقدم دائماً حلولاً متجددة ومبتكرة</p>
+    </div>
+    <div class="val-card reveal">
+      <span class="val-icon">⏱</span>
+      <h3>الالتزام بالوقت</h3>
+      <p>الوقت ثمين — نلتزم بالجداول الزمنية المتفق عليها ونسلم مشاريعنا في موعدها دائماً</p>
+    </div>
+    <div class="val-card reveal">
+      <span class="val-icon">🌱</span>
+      <h3>الاستدامة</h3>
+      <p>نستخدم مواد GRC صديقة للبيئة وتقنيات تراعي معايير الاستدامة في البناء الحديث</p>
+    </div>
+    <div class="val-card reveal">
+      <span class="val-icon">👥</span>
+      <h3>خدمة العميل</h3>
+      <p>رضا العميل هو مقياسنا الحقيقي للنجاح، ونسعى دائماً لتجاوز توقعاته</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- TIMELINE -->
+<!-- 
+<section id="timeline">
+  <div class="section-header reveal">
+    <span class="section-tag">مسيرتنا</span>
+    <h2 class="section-title">محطات <span>نجاحنا</span> عبر السنين</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="tl-wrap">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2013</div>
+      <div class="tl-body">
+        <h4>التأسيس</h4>
+        <p>تأسيس مؤسسة الثبيتي بفريق من المهندسين المتخصصين في الواجهات المعمارية وإنجاز أول مشاريعنا في الرياض</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2015</div>
+      <div class="tl-body">
+        <h4>التوسع الأول</h4>
+        <p>توسعة الطاقة الإنتاجية وافتتاح ورشة التصنيع المتخصصة لإنتاج عناصر GRC بشكل أكبر وأسرع</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2017</div>
+      <div class="tl-body">
+        <h4>مئة مشروع</h4>
+        <p>إنجاز المشروع رقم 100 وبدء التوسع خارج الرياض لتشمل خدماتنا جدة والمنطقة الشرقية</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2020</div>
+      <div class="tl-body">
+        <h4>التطوير التقني</h4>
+        <p>تبني أحدث تقنيات التصميم ثلاثي الأبعاد والطباعة الدقيقة للقوالب لتحقيق مستويات غير مسبوقة من الدقة</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2023</div>
+      <div class="tl-body">
+        <h4>الريادة الوطنية</h4>
+        <p>تجاوز حاجز 500 مشروع منفذ وتوطيد مكانتنا كمرجع رائد في واجهات GRC على مستوى المملكة</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2025</div>
+      <div class="tl-body">
+        <h4>مرحلة جديدة</h4>
+        <p>إطلاق خدمات متطورة جديدة والتوسع في مجال GRP وGRG لتقديم حلول معمارية أشمل وأكثر تنوعاً</p>
+      </div>
+    </div>
+  </div>
+</section>
+ -->
+<div class="gold-divider"></div>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-header reveal">
+    <span class="section-tag">فريقنا</span>
+    <h2 class="section-title">العقول التي <span>تبني التميز</span></h2>
+    <div class="section-line"></div>
+    <p class="section-desc">فريق من المهندسين والمتخصصين يجمعهم شغف واحد: تقديم الأفضل في كل مشروع</p>
+  </div>
+  <!-- 
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">م</div>
+      <h3>م. أحمد الثبيتي</h3>
+      <span>المؤسس والمدير العام</span>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">خ</div>
+      <h3>م. خالد النجدي</h3>
+      <span>مدير الهندسة والتصميم</span>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">س</div>
+      <h3>م. سعد القرني</h3>
+      <span>مدير التنفيذ والإشراف</span>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">ف</div>
+      <h3>م. فهد العمري</h3>
+      <span>مدير التصنيع والجودة</span>
+    </div>
+  </div>
+   -->
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <h2 class="reveal">شركاء <span style="color:var(--gold)">النجاح</span></h2>
+  <div class="partners-row reveal">
+    <div class="partner-badge">🏗 مقاولون عموميون</div>
+    <div class="partner-badge">🏠 شركات التطوير العقاري</div>
+    <div class="partner-badge">🏛 مكاتب الهندسة المعمارية</div>
+    <div class="partner-badge">🌆 الجهات الحكومية</div>
+    <div class="partner-badge">🏰 مالكو الفلل والقصور</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,3 21,19 3,19" stroke="#fff" stroke-width="1.8" fill="none"/><polygon points="12,8 17,17 7,17" fill="rgba(255,255,255,0.4)"/></svg></div>
+        <div><span class="logo-name">مؤسسة الثبيتي</span><span class="logo-sub">GRC FACADES</span></div>
+      </a>
+      <p>رواد تصميم وتصنيع وتنفيذ واجهات GRC المعمارية الفاخرة في المملكة العربية السعودية.</p>
+      <div class="social-links">
+        <a href="https://wa.me/966563185010" target="_blank" class="social-link">💬</a>
+        <a href="tel:+966563185010" class="social-link">📞</a>
+        <a href="mailto:tarek.ahmed.swe@gmail.com" class="social-link">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="services.html">خدماتنا</a></li>
+        <li><a href="portfolio.html">أعمالنا</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>خدماتنا</h4>
+      <ul class="footer-links">
+        <li><a href="services.html">تصميم GRC</a></li>
+        <li><a href="services.html">تصنيع القوالب</a></li>
+        <li><a href="services.html">تركيب الواجهات</a></li>
+        <li><a href="services.html">الأعمدة والكورنيشات</a></li>
+        <li><a href="services.html">ترميم الواجهات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <div class="footer-contact-list">
+        <div class="fci"><span class="fci-icon">📞</span><a href="tel:+966563185010" dir="ltr">+966 56 318 5010</a></div>
+        <div class="fci"><span class="fci-icon">✉</span><a href="mailto:tarek.ahmed.swe@gmail.com">tarek.ahmed.swe@gmail.com</a></div>
+        <div class="fci"><span class="fci-icon">💬</span><a href="https://wa.me/966563185010" target="_blank">واتساب مباشر</a></div>
+        <div class="fci"><span class="fci-icon">📍</span><span>المملكة العربية السعودية</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span class="gold">مؤسسة الثبيتي</span> — جميع الحقوق محفوظة</p>
+    <p>صُمم بعناية لتجسيد <span class="gold">الفخامة المعمارية</span></p>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+document.getElementById('phBg').style.backgroundImage = "url('images/img-09.jpg')";
+setTimeout(() => document.getElementById('phBg').classList.add('loaded'), 100);
+</script>
+</body>
+</html>

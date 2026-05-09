@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="معرض أعمال مؤسسة الثبيتي – مشاريع واجهات GRC المعمارية المنفذة للفلل والقصور والمباني التجارية">
+<title>أعمالنا | مؤسسة الثبيتي</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  height: 400px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('images/img-13.jpg');
+  background-size: cover; background-position: center;
+}
+.page-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(58,46,30,0.68) 0%, rgba(58,46,30,0.42) 100%);
+}
+.page-hero-content { position:relative; z-index:2; text-align:center; }
+.page-hero-content h1 {
+  font-family:'Amiri',serif; font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:700; color:#fff; margin-bottom:14px;
+  text-shadow:0 2px 20px rgba(0,0,0,0.3);
+}
+.page-hero-content h1 span { color:var(--gold-pale); }
+.breadcrumb {
+  display:flex; align-items:center; justify-content:center;
+  gap:8px; font-size:0.82rem; color:rgba(255,253,248,0.65);
+}
+.breadcrumb a { color:var(--gold-pale); transition:color 0.2s; }
+.breadcrumb a:hover { color:#fff; }
+.breadcrumb span { opacity:0.5; }
+
+/* ===== PORTFOLIO SECTION ===== */
+#portfolio-main { background:var(--warm-white); }
+
+.filter-bar {
+  display:flex; align-items:center; justify-content:center;
+  gap:10px; flex-wrap:wrap;
+  margin-bottom:45px;
+}
+.f-btn {
+  padding:9px 22px;
+  border:1.5px solid var(--stone);
+  background:transparent;
+  color:var(--text-mid);
+  font-family:'Cairo',sans-serif;
+  font-size:0.84rem; font-weight:600;
+  cursor:pointer; border-radius:3px;
+  transition:all 0.3s;
+}
+.f-btn:hover, .f-btn.active {
+  border-color:var(--gold);
+  color:var(--gold);
+  background:var(--gold-bg);
+}
+
+/* Masonry grid */
+.port-masonry {
+  columns: 3;
+  column-gap: 14px;
+}
+.port-card {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--stone);
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.port-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px var(--shadow);
+  border-color: var(--gold-pale);
+}
+.port-card img {
+  width: 100%; height: auto;
+  display: block;
+  transition: transform 0.55s ease;
+  filter: brightness(0.95) contrast(1.03);
+}
+.port-card:hover img { transform: scale(1.05); }
+
+.port-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(58,46,30,0.88) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.35s;
+  display: flex; align-items: flex-end;
+  padding: 18px;
+}
+.port-card:hover .port-card-overlay { opacity: 1; }
+.port-card-info h4 {
+  font-family:'Amiri',serif;
+  font-size:0.92rem; color:#fff; margin-bottom:3px;
+}
+.port-card-info .port-tag {
+  display:inline-block;
+  font-size:0.68rem;
+  background:rgba(184,145,42,0.85);
+  color:#fff; padding:2px 9px; border-radius:20px;
+}
+.port-card-zoom {
+  position: absolute; top:12px; left:12px;
+  width: 34px; height: 34px;
+  background: rgba(184,145,42,0.92);
+  border-radius: 50%;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 0.82rem; color:#fff;
+  opacity:0; transform:scale(0.6);
+  transition:all 0.3s;
+}
+.port-card:hover .port-card-zoom { opacity:1; transform:scale(1); }
+
+/* hidden card */
+.port-card.hidden { display:none; }
+
+/* ===== STATS STRIP ===== */
+#port-stats {
+  background:var(--cream2);
+  padding:60px 5%;
+}
+.ps-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.ps-item {
+  text-align:center; padding:24px 16px;
+  position:relative;
+}
+.ps-item::after {
+  content:'';
+  position:absolute; right:0; top:20%; height:60%; width:1px;
+  background:var(--stone);
+}
+.ps-item:last-child::after { display:none; }
+.ps-num {
+  font-family:'Amiri',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:700; color:var(--gold);
+  display:block; margin-bottom:6px;
+}
+.ps-lbl { font-size:0.85rem; color:var(--text-light); }
+
+/* ===== CTA ===== */
+#port-cta {
+  background:linear-gradient(135deg,var(--dark-brown) 0%,#6A5030 100%);
+  padding:70px 5%; text-align:center;
+}
+#port-cta h2 {
+  font-family:'Amiri',serif;
+  font-size:clamp(1.6rem,3vw,2.3rem);
+  color:#fff; margin-bottom:12px;
+}
+#port-cta h2 span { color:var(--gold-pale); }
+#port-cta p { font-size:0.93rem; color:rgba(255,253,248,0.7); max-width:500px; margin:0 auto 26px; }
+.cta-row {
+  display:flex; align-items:center; justify-content:center;
+  gap:14px; flex-wrap:wrap;
+}
+.btn-light {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#fff; color:var(--dark-brown);
+  padding:12px 28px; border-radius:3px;
+  font-weight:700; font-size:0.9rem; transition:all 0.3s;
+}
+.btn-light:hover { background:var(--gold-bg); transform:translateY(-2px); }
+.btn-wa {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#25D366; color:#fff;
+  padding:12px 28px; border-radius:3px;
+  font-weight:700; font-size:0.9rem; transition:all 0.3s;
+  box-shadow:0 5px 16px rgba(37,211,102,0.4);
+}
+.btn-wa:hover { transform:translateY(-2px); }
+
+@media(max-width:900px) {
+  .port-masonry { columns:2; }
+  .ps-grid { grid-template-columns:repeat(2,1fr); }
+  .ps-item:nth-child(2)::after { display:none; }
+}
+@media(max-width:560px) {
+  .port-masonry { columns:1; }
+  .page-hero { height:300px; }
+}
+</style>
+</head>
+<body class="page-fade">
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-emblem">
+    <svg viewBox="0 0 60 60" fill="none">
+      <polygon points="30,6 54,50 6,50" stroke="#B8912A" stroke-width="2" fill="none"/>
+      <polygon points="30,18 44,44 16,44" fill="rgba(184,145,42,0.25)" stroke="#D4AB50" stroke-width="1"/>
+    </svg>
+    <div class="loader-ring"></div>
+  </div>
+  <div class="loader-name">مؤسسة الثبيتي</div>
+  <div class="loader-bar-wrap"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-nav lb-prev" onclick="event.stopPropagation();lbNav(1)">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav lb-next" onclick="event.stopPropagation();lbNav(-1)">›</button>
+</div>
+
+<a href="https://wa.me/966563185010" target="_blank" class="whatsapp-float">
+  <span class="wa-label">تواصل عبر واتساب</span>
+  <div class="wa-bubble">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</a>
+
+<header id="header">
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,3 21,19 3,19" stroke="#fff" stroke-width="1.8" fill="none"/><polygon points="12,8 17,17 7,17" fill="rgba(255,255,255,0.4)"/></svg></div>
+    <div><span class="logo-name">مؤسسة الثبيتي</span><span class="logo-sub">AL THUBAITI FOUNDATION · GRC FACADES</span></div>
+  </a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">من نحن</a>
+    <a href="services.html">خدماتنا</a>
+    <a href="portfolio.html" class="active">أعمالنا</a>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="contact.html" class="nav-cta">استشارة مجانية</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+  <a href="about.html" onclick="closeMenu()">من نحن</a>
+  <a href="services.html" onclick="closeMenu()">خدماتنا</a>
+  <a href="portfolio.html" onclick="closeMenu()">أعمالنا</a>
+  <a href="contact.html" onclick="closeMenu()">تواصل معنا</a>
+  <a href="contact.html" class="nav-cta" onclick="closeMenu()">استشارة مجانية</a>
+</div>
+
+<main>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <h1>معرض <span>أعمالنا</span></h1>
+    <div class="breadcrumb">
+      <a href="index.html">الرئيسية</a><span>/</span><span>أعمالنا</span>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO MAIN -->
+<section id="portfolio-main">
+  <div class="section-header reveal">
+    <span class="section-tag">مشاريعنا المنفذة</span>
+    <h2 class="section-title">أعمال تتحدث <span>عن نفسها</span></h2>
+    <div class="section-line"></div>
+    <p class="section-desc">مجموعة مختارة من أبرز مشاريعنا المنفذة في مجال واجهات GRC المعمارية</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="f-btn active" onclick="filterCards(this,'all')">الكل</button>
+    <button class="f-btn" onclick="filterCards(this,'villa')">فلل</button>
+    <button class="f-btn" onclick="filterCards(this,'palace')">قصور</button>
+    <button class="f-btn" onclick="filterCards(this,'commercial')">تجاري وسكني</button>
+    <button class="f-btn" onclick="filterCards(this,'modern')">عصري</button>
+    <button class="f-btn" onclick="filterCards(this,'detail')">أعمدة وتفاصيل</button>
+  </div>
+
+  <div class="port-masonry" id="portGrid" data-lightbox-group>
+
+    <div class="port-card" data-cat="palace" onclick="openLightbox(this)">
+      <img src="images/img-14.jpg" alt="قصر كلاسيكي فاخر – مشروع ١" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>قصر كلاسيكي فاخر</h4><span class="port-tag">قصور</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="villa" onclick="openLightbox(this)">
+      <img src="images/img-15.jpg" alt="فيلا كاملة بواجهة GRC" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>فيلا كاملة مع واجهة GRC</h4><span class="port-tag">فلل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="modern" onclick="openLightbox(this)">
+      <img src="images/img-12.jpg" alt="واجهة برج عصري GRC" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>برج GRC عصري</h4><span class="port-tag">عصري</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="palace" onclick="openLightbox(this)">
+      <img src="images/img-09.jpg" alt="واجهة مبنى فاخر" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>واجهة مبنى فاخر كلاسيك</h4><span class="port-tag">قصور</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="villa" onclick="openLightbox(this)">
+      <img src="images/img-07.jpg" alt="فيلا كلاسيكية فاخرة" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>فيلا كلاسيكية ليلية</h4><span class="port-tag">فلل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="detail classic" onclick="openLightbox(this)">
+      <img src="images/img-06.jpg" alt="أعمدة كورنثية GRC" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>أعمدة كورنثية GRC</h4><span class="port-tag">تفاصيل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="palace" onclick="openLightbox(this)">
+      <img src="images/img-05.jpg" alt="قصر كلاسيكي بأعمدة" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>قصر بأعمدة ضخمة</h4><span class="port-tag">قصور</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="detail classic" onclick="openLightbox(this)">
+      <img src="images/img-08.jpg" alt="تفاصيل أعمدة معمارية" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>تيجان الأعمدة الكورنثية</h4><span class="port-tag">تفاصيل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="villa" onclick="openLightbox(this)">
+      <img src="images/img-10.jpg" alt="واجهة فيلا سكنية" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>واجهة فيلا سكنية فاخرة</h4><span class="port-tag">فلل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="detail classic" onclick="openLightbox(this)">
+      <img src="images/img-11.jpg" alt="تفاصيل نافذة GRC" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>إطار نافذة GRC مزخرف</h4><span class="port-tag">تفاصيل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="commercial" onclick="openLightbox(this)">
+      <img src="images/img-04.jpg" alt="واجهة مبنى سكني" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>واجهة مبنى سكني</h4><span class="port-tag">تجاري وسكني</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="detail classic" onclick="openLightbox(this)">
+      <img src="images/img-03.jpg" alt="تفاصيل واجهة كلاسيكية" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>تفاصيل واجهة GRC</h4><span class="port-tag">تفاصيل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="palace" onclick="openLightbox(this)">
+      <img src="images/img-02.jpg" alt="واجهة قصر أبيض" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>واجهة قصر أبيض فاخر</h4><span class="port-tag">قصور</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="detail classic" onclick="openLightbox(this)">
+      <img src="images/img-01.jpg" alt="نافذة GRC مزخرفة" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>نافذة GRC كلاسيكية مزخرفة</h4><span class="port-tag">تفاصيل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+    <div class="port-card" data-cat="villa" onclick="openLightbox(this)">
+      <img src="images/img-13.jpg" alt="فيلا ليلية مضاءة" loading="lazy">
+      <div class="port-card-overlay">
+        <div class="port-card-info"><h4>فيلا كلاسيكية مضاءة</h4><span class="port-tag">فلل</span></div>
+      </div>
+      <div class="port-card-zoom">🔍</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section id="port-stats">
+  <div class="ps-grid">
+    <div class="ps-item reveal"><span class="ps-num">+500</span><span class="ps-lbl">مشروع منجز</span></div>
+    <div class="ps-item reveal"><span class="ps-num">+12</span><span class="ps-lbl">سنة خبرة</span></div>
+    <div class="ps-item reveal"><span class="ps-num">+100</span><span class="ps-lbl">عميل راضٍ</span></div>
+    <div class="ps-item reveal"><span class="ps-num">+25</span><span class="ps-lbl">مهندس وفني</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="port-cta">
+  <h2>هل مشروعك القادم <span>سيكون هنا؟</span></h2>
+  <p>تواصل معنا اليوم لنبدأ تحويل رؤيتك المعمارية إلى واقع استثنائي</p>
+  <div class="cta-row">
+    <a href="contact.html" class="btn-light">📋 احصل على عرض سعر</a>
+    <a href="https://wa.me/966563185010" target="_blank" class="btn-wa">💬 واتساب مباشر</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,3 21,19 3,19" stroke="#fff" stroke-width="1.8" fill="none"/><polygon points="12,8 17,17 7,17" fill="rgba(255,255,255,0.4)"/></svg></div>
+        <div><span class="logo-name">مؤسسة الثبيتي</span><span class="logo-sub">GRC FACADES</span></div>
+      </a>
+      <p>رواد تصميم وتصنيع وتنفيذ واجهات GRC المعمارية الفاخرة في المملكة العربية السعودية.</p>
+      <div class="social-links">
+        <a href="https://wa.me/966563185010" target="_blank" class="social-link">💬</a>
+        <a href="tel:+966563185010" class="social-link">📞</a>
+        <a href="mailto:tarek.ahmed.swe@gmail.com" class="social-link">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="services.html">خدماتنا</a></li>
+        <li><a href="portfolio.html">أعمالنا</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تصفح الأعمال</h4>
+      <ul class="footer-links">
+        <li><a href="portfolio.html">جميع الأعمال</a></li>
+        <li><a href="portfolio.html">مشاريع الفلل</a></li>
+        <li><a href="portfolio.html">مشاريع القصور</a></li>
+        <li><a href="portfolio.html">المشاريع التجارية</a></li>
+        <li><a href="portfolio.html">تفاصيل GRC</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <div class="footer-contact-list">
+        <div class="fci"><span class="fci-icon">📞</span><a href="tel:+966563185010" dir="ltr">+966 56 318 5010</a></div>
+        <div class="fci"><span class="fci-icon">✉</span><a href="mailto:tarek.ahmed.swe@gmail.com">tarek.ahmed.swe@gmail.com</a></div>
+        <div class="fci"><span class="fci-icon">💬</span><a href="https://wa.me/966563185010" target="_blank">واتساب مباشر</a></div>
+        <div class="fci"><span class="fci-icon">📍</span><span>المملكة العربية السعودية</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span class="gold">مؤسسة الثبيتي</span> — جميع الحقوق محفوظة</p>
+    <p>صُمم بعناية لتجسيد <span class="gold">الفخامة المعمارية</span></p>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>
